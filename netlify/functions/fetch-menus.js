@@ -1,4 +1,3 @@
-import { schedule } from '@netlify/functions';
 import { getStore } from '@netlify/blobs';
 import { parse as parseHTML } from 'node-html-parser';
 
@@ -463,15 +462,3 @@ export async function handler(event) {
   }
 }
 
-// ── Scheduled function: hakee tämän päivän datan klo 07:00 UTC (ma–pe) ──────
-export const scheduledHandler = schedule('0 7 * * 1-5', async () => {
-  try {
-    const dateStr = toISODate(todayDate());
-    console.log(`Scheduled fetch for ${dateStr}`);
-    await fetchAndStore(dateStr);
-    console.log('Scheduled fetch complete.');
-  } catch (err) {
-    console.error('Scheduled fetch error:', err);
-  }
-  return { statusCode: 200 };
-});

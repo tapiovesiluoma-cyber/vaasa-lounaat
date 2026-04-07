@@ -1,0 +1,4 @@
+backup/
+.claude/
+node_modules/
+.netlify/

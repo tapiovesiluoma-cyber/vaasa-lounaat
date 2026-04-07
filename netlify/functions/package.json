@@ -1,0 +1,10 @@
+{
+  "name": "vaasa-lounaat-functions",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^7.0.0",
+    "@netlify/functions": "^2.0.0",
+    "node-html-parser": "^6.1.0"
+  }
+}

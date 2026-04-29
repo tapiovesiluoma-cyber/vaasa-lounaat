@@ -11,17 +11,17 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f5f9ff;
+      background: #2d6a4f;
       color: #1a1a2e;
       min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      background: #0d1f3c;
       color: white;
       padding: 2rem 1.5rem 1.5rem;
       text-align: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
 
     header h1 {
@@ -69,7 +69,7 @@
 
     .date-picker-wrap label {
       font-size: 0.85rem;
-      color: #555;
+      color: rgba(255,255,255,0.9);
       font-weight: 500;
       white-space: nowrap;
     }
@@ -93,19 +93,20 @@
 
     #today-btn {
       background: none;
-      border: 1.5px solid #c8d0dc;
+      border: 1.5px solid rgba(255,255,255,0.4);
       border-radius: 8px;
       padding: 0.45rem 0.8rem;
       font-size: 0.82rem;
-      color: #555;
+      color: rgba(255,255,255,0.85);
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
     }
 
     #today-btn:hover {
-      border-color: #0f3460;
-      color: #0f3460;
+      border-color: white;
+      color: white;
+      background: rgba(255,255,255,0.1);
     }
 
     #refresh-btn {
@@ -126,8 +127,8 @@
     #cache-notice {
       display: none;
       font-size: 0.8rem;
-      color: #6b7a99;
-      background: #eef2ff;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.15);
       border-radius: 8px;
       padding: 0.45rem 0.9rem;
       margin-bottom: 1.25rem;
@@ -305,10 +306,10 @@
       text-align: center;
       padding: 1.5rem;
       font-size: 0.78rem;
-      color: #aaa;
+      color: rgba(255,255,255,0.55);
     }
 
-    footer a { color: #0f3460; text-decoration: none; }
+    footer a { color: rgba(255,255,255,0.8); text-decoration: none; }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -338,25 +339,6 @@
 </footer>
 
 <script>
-  // ── Dynamic background by day of week ────────────────────────────────
-  function setDayBackground() {
-    const dayColors = {
-      0: '#ffffff', // Sunnuntai - valkoinen
-      1: '#ffd700', // Maanantai - keltainen
-      2: '#e74c3c', // Tiistai - punainen
-      3: '#27ae60', // Keskiviikko - vihreä
-      4: '#3498db', // Torstai - sininen
-      5: '#95a5a6', // Perjantai - harmaa
-      6: '#ffffff', // Lauantai - valkoinen
-    };
-
-    const today = new Date().getDay();
-    document.body.style.background = dayColors[today];
-  }
-
-  // Run on page load
-  setDayBackground();
-
   // ── Configuration ──────────────────────────────────────────────────────────
 
   const RESTAURANTS = [
